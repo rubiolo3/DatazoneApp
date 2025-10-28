@@ -1,0 +1,322 @@
+/* Root Variables*/
+:root {
+	--negro: #000;
+	--grisClaro: #333333;
+	--grisMuyClaro: #6b6b6b;
+	--blanco: #fbfcfe;
+}
+
+body,
+html {
+	background-color: var(--negro);
+	color: var(--blanco);
+	font-family: "Poppins", sans-serif;
+	margin: 0;
+	padding: 0;
+	-webkit-font-smoothing: antialiased; /* Suaviza las fuentes en Chrome */
+}
+
+body {
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+.layout-element {
+	background-color: var(--layout-background-color);
+	color: var(--light-color);
+}
+
+.modal {
+	display: flex;
+	visibility: hidden;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	position: fixed; /* Stay in place */
+	z-index: 1; /* Sit on top */
+	left: 0;
+	top: 0;
+	width: 100%; /* Full width */
+	height: 100%; /* Full height */
+	overflow: auto; /* Enable scroll if needed */
+	backdrop-filter: blur(2px);
+	z-index: 11;
+}
+
+/* The Modal Close Button (x) */
+.closeModal {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	font-size: 30px;
+	font-weight: bold;
+	color: var(--light-color);
+	background-color: unset;
+}
+
+.closeModal:hover {
+	color: var(--main-item-color-light);
+	cursor: pointer;
+}
+
+.closeModal:active {
+	color: red;
+	cursor: pointer;
+}
+
+#map {
+	height: 95%;
+	width: 95%;
+	flex: 0 0 1;
+	border-radius: 5px;
+	color: var(--negro);
+}
+
+header {
+	background-color: var(--negro);
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: flex-end;
+	position: sticky;
+	height: 15vh;
+	top: 0;
+	z-index: 10;
+	gap: 10px;
+	padding: 1em;
+}
+
+.address-header {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.map-icon {
+	padding: 5px;
+}
+
+.container {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	height: auto;
+	min-height: 72vh;
+	width: 100%;
+	box-sizing: border-box;
+	overflow-y: auto;
+}
+
+.details-list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 95vw;
+}
+
+.collapsible-dummy {
+	background-color: var(--grisClaro);
+	color: var(--blanco);
+	font-size: 15px;
+	padding: 18px;
+	border: none;
+	text-align: left;
+	border-radius: 5px;
+	outline: none;
+}
+
+#security-details {
+	display: flex;
+	gap: 10px;
+}
+
+#security-details > #rating {
+	margin-left: auto;
+}
+
+.collapsible {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background-color: var(--grisClaro);
+	font-size: 15px;
+	text-align: left;
+	width: 100%;
+	padding: 18px;
+	outline: none;
+	border-radius: 5px;
+	border: none;
+	cursor: pointer;
+}
+
+.collapsible .count {
+	margin-left: auto;
+	margin-right: 10px;
+}
+
+.collapsible-content.show {
+	display: flex; /* Muestra el contenido */
+}
+
+.collapsible:after {
+	content: "\00ff0b"; /* Unicode character for "plus" sign (+) */
+	color: var(--blanco);
+	font-family: inherit;
+	font-size: 16px;
+	float: right;
+	margin-left: 5px;
+}
+
+.collapsible-content {
+	background-color: var(--negro);
+	color: var(--blanco);
+	display: none;
+	flex-direction: column;
+	padding: 0 18px;
+	gap: 2px;
+	overflow: hidden;
+}
+
+.collapsible-content-item {
+	background-color: var(--grisClaro);
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	font-size: 16px;
+	border: none;
+	border-radius: 5px;
+	padding: 9px;
+}
+
+.collapsible-content-item > * {
+	text-align: center;
+}
+
+.collapsible-content-item:not(:first-child) {
+	flex: 1;
+}
+
+.poi-name {
+	text-align: unset;
+	cursor: unset;
+	flex: 100%;
+	overflow: hidden;
+}
+
+.active,
+.collapsible:hover {
+	background-color: var(--grisMuyClaro);
+	box-shadow: inset 0 0 0 1px var(--blanco);
+}
+
+.active:after {
+	content: "\00FF0D"; /* Unicode character for "minus" sign (-) */
+}
+
+button {
+	background: none;
+	color: inherit;
+	border: none;
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+	outline: inherit;
+}
+
+.location-link {
+	display: flex;
+	height: 34px;
+	padding: 0.5em;
+}
+
+.add-button {
+	background: var(--grisClaro);
+	color: var(--blanco);
+	border: none;
+	text-align: center;
+	text-decoration: none;
+	padding: 1em 2em;
+	margin: 1em;
+	font-size: 16px;
+	border-radius: 5px;
+	max-width: 50em;
+	align-self: center;
+	box-shadow: 0px 0.5em 0.5em rgba(107, 107, 107, 0.25);
+}
+
+/* Tooltip container */
+.tooltip {
+	position: relative;
+	display: inline-block;
+	width: fit-content;
+}
+
+/* Tooltip text */
+.tooltip .tooltiptext {
+	visibility: hidden;
+	width: max-content;
+	background-color: var(--grisMuyClaro);
+	color: var(--blanco);
+	padding: 2px 5px;
+	border-radius: 6px;
+	font-size: 8px;
+	position: absolute;
+	z-index: 1;
+	top: 100%;
+	left: 50%;
+}
+
+/* Show the tooltip text when you mouse over the tooltip container */
+.tooltip:hover .tooltiptext {
+	visibility: visible;
+}
+
+#gmaps-tooltip {
+	align-self: flex-end;
+}
+
+#gmaps-tooltip-text {
+	top: 100%;
+	left: unset;
+	right: 0%;
+}
+
+/*FOOTER*/
+footer {
+	background-color: var(--negro);
+	display: flex;
+	justify-content: center;
+	height: 8vh;
+	padding: 0.5rem;
+	box-sizing: border-box;
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+}
+
+footer img {
+	background-color: transparent;
+	height: 2rem;
+	margin: 5px 10px;
+}
+
+footer a {
+	display: flex;
+	align-items: center;
+	margin: 0 10px;
+	transition: 0.3s;
+}
+
+footer a:hover {
+	background-color: var(--grisMuyClaro);
+	transition: 0.3s;
+}
+
+a {
+	text-align: center;
+	text-decoration: none;
+	color: var(--blanco);
+}

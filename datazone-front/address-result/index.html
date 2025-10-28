@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Resultado dirección</title>
+		<link href="./styles.css" rel="stylesheet" />
+		<link href="../fonts.css" rel="stylesheet" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+			rel="stylesheet"
+		/>
+		<script src="./script.js" defer></script>
+		<script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
+		<script>
+			/*to prevent Firefox FOUC, this must be here*/
+			let FF_FOUC_FIX;
+		</script>
+		<script src="./bootstrapMaps.js"></script>
+	</head>
+
+	<body>
+		<div id="mapModal" class="modal">
+			<div id="map"></div>
+			<span
+				id="mapCloseModal"
+				onclick="document.getElementById('mapModal').style.visibility = 'hidden'"
+				class="closeModal"
+				>&times;</span
+			>
+		</div>
+		<header id="header">
+			<button
+				onclick="document.getElementById('mapModal').style.visibility = 'visible'"
+				class="openMap"
+			>
+				<img
+					class="map-icon"
+					src="../static/assets/map_search_outline_icon_139024_white.svg"
+					alt="Go to map icon"
+				/>
+			</button>
+		</header>
+		<div class="container">
+			<div class="details-list">
+				<div
+					class="details-item collapsible-dummy poppins-bold"
+					id="security-details"
+				>
+					Seguridad
+					<a
+						class="tooltip"
+						href="https://mapa.seguridadciudad.gob.ar/"
+						target="_blank"
+					>
+						<img
+							src="../static/assets/info-btn.svg"
+							alt="Información"
+							style="width: 20px; height: 20px"
+						/>
+						<span class="tooltiptext poppins-light">
+							Información proporcionada por el Mapa del Delito | GCBA
+						</span>
+					</a>
+					<div id="rating" class="poppins-light">Obteniendo datos...</div>
+				</div>
+				<div class="details-item" id="supermarket-details">
+					<button type="button" class="collapsible poppins-bold">
+						<div>Supermercados</div>
+						<div class="count"></div>
+					</button>
+					<div class="collapsible-content">
+						<p>Obteniendo Datos...</p>
+					</div>
+				</div>
+				<div class="details-item" id="publicTransport-details">
+					<button type="button" class="collapsible poppins-bold">
+						<div>Transporte</div>
+						<div class="count"></div>
+					</button>
+					<div class="collapsible-content">
+						<p>Obteniendo Datos...</p>
+					</div>
+				</div>
+				<div class="details-item" id="education-details">
+					<button type="button" class="collapsible poppins-bold">
+						<div>Educación</div>
+						<div class="count"></div>
+					</button>
+					<div class="collapsible-content">
+						<p>Obteniendo Datos...</p>
+					</div>
+				</div>
+				<div class="details-item" id="parks-details">
+					<button type="button" class="collapsible poppins-bold">
+						<div>Espacios Verdes</div>
+						<div class="count"></div>
+					</button>
+					<div class="collapsible-content">
+						<p>Obteniendo Datos...</p>
+					</div>
+				</div>
+			</div>
+			<a
+				id="gmaps-tooltip"
+				class="tooltip"
+				href="https://www.google.com.ar/maps/"
+				target="_blank"
+				style="padding: 5px"
+			>
+				<img
+					src="../static/assets/info-btn.svg"
+					alt="Información"
+					style="width: 20px; height: 20px"
+				/>
+				<span id="gmaps-tooltip-text" class="tooltiptext poppins-light">
+					Información proporcionada por Google Maps
+				</span>
+			</a>
+			<button class="add-button"><b>Agregar favorito</b></button>
+		</div>
+		<footer>
+			<a href="../ranking/index.html"
+				><img src="../static/assets/ranking-btn.svg" alt=""
+			/></a>
+			<a href="../homepage"
+				><img src="../static/assets/search-btn.svg" alt=""
+			/></a>
+			<a href="../favorites/favorite-list"
+				><img src="../static/assets/favorites-btn.svg" alt=""
+			/></a>
+			<a href="../chatbot/"
+				><img src="../static/assets/chatbot-btn.svg" alt=""
+			/></a>
+		</footer>
+	</body>
+</html>

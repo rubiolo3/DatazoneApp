@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<link href="./styles.css" rel="stylesheet" />
+		<link href="../../fonts.css" rel="stylesheet" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+			rel="stylesheet"
+		/>
+		<script src="./script.js" defer></script>
+		<script>
+			/*to prevent Firefox FOUC, this must be here*/
+			let FF_FOUC_FIX;
+		</script>
+	</head>
+	<body>
+		<header id="header">
+			<h1>Agregar Favorito</h1>
+		</header>
+		<div class="container">
+			<form>
+				<div>
+					<label for="direccion">Dirección:</label>
+					<input type="text" id="direccion" name="direccion" />
+				</div>
+				<div class="btn-container">
+					<a class="poppins-medium" href="../favorite-list/index.html"
+						>cancelar</a
+					>
+					<button type="submit" class="poppins-bold">Guardar</button>
+				</div>
+			</form>
+		</div>
+		<footer>
+			<a href="../../ranking/index.html"><img src="../../static/assets/ranking-btn.svg" alt=""></a>
+			<a href="../../homepage"><img src="../../static/assets/search-btn.svg" alt=""></a>
+			<a href="../../favorites/favorite-list"><img src="../../static/assets/favorites-btn.svg" alt=""></a>
+			<a href="../../chatbot/"><img src="../../static/assets/chatbot-btn.svg" alt=""></a>
+		</footer>
+	</body>
+</html>

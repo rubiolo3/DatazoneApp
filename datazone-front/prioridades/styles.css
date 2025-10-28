@@ -1,0 +1,428 @@
+:root {
+    --negro: #000;
+    --grisClaro: #333333;
+    --grisMuyClaro: #6B6B6B;
+    --blanco:#FBFCFE;
+  }
+
+*{
+    font-family: "Poppins", sans-serif;
+    background-color: var(--negro);
+    color: var(--blanco);
+    text-align: center;
+    box-sizing: inherit;
+    -webkit-font-smoothing: antialiased; /* Suaviza las fuentes en Chrome */
+}
+
+body{
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100%;
+    margin: 0;
+}
+
+/* PARTE SUPERIOR*/
+header{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 1rem;
+}
+
+/* MAIN> contenido*/
+
+.medio{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    min-height: 69vh;
+    box-sizing: border-box;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+/**/
+.cajaGrande-medio{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;   
+    max-width: 100%;
+    width: 85vw;
+    border-radius: 5px;
+}
+
+/*contenedor mensaje vacio*/
+.mensaje-vacio {
+    width: 100%;
+    padding: 25px 0;
+    border-radius: 5px;
+}
+
+/*contenedor con numero, separadores, texto y boton eliminar  */
+
+.drag-dots{
+    width: .75em;
+    height: auto;
+    margin-right: .2em;
+    margin-left: .2em;
+}
+
+.prioridad-medio{
+    background-color: var(--grisMuyClaro);
+    display: flex;
+    justify-content: center;
+    height: auto;
+    width: 100%;
+    border-radius: 5px;
+    margin: .8vh;
+    cursor: grab;
+    position: relative;
+    /*border: 1px solid var(--blanco);*/
+}
+
+.sortable-chosen {
+    cursor: grabbing !important;
+    border-left: 4px solid var(--blanco);
+}
+
+
+.sortable-chosen:active {
+    cursor: grabbing !important; /* Cursor cuando está siendo arrastrado */
+}
+
+/*numeros*/
+.prioridad-medio p{
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+}
+/*texto de prioridad*/
+.palabra-medio{
+    width: 100%;
+    border-right: 2px solid var(--blanco);
+    border-left: 2px solid var(--blanco);
+}
+/*boton eliminar de cada prioridad*/
+.prioridad-medio button{
+    background-color: transparent;
+    height: auto;
+    margin: 10px 0;
+    padding: 0 10px;
+    border: none;
+    cursor:pointer;
+}
+.prioridad-medio img{
+    background-color: transparent;
+}
+
+/*boton agregar prioridad*/
+.agregarPrioridad-medio{
+    background-color: var(--grisClaro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-weight: bold;
+    width: 85vw;
+    padding: 1rem;
+    margin-top: 1rem;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: .5s;
+    box-shadow: 0px .5em .5em rgba(107, 107, 107, .25);
+}
+.agregarPrioridad-medio:hover{
+    background-color: var(--grisMuyClaro);
+    transition: .5s;
+}
+
+.agregarPrioridad-medio:active{
+    box-shadow: 0px .5em .5em rgba(107, 107, 107, .60);
+    transition: .5s;
+}
+
+.agregarPrioridad-medio img {
+    background-color: transparent;
+}
+
+/*FOOTER*/
+footer{
+    display: flex;
+    justify-content: center;
+    height: 8vh;
+    padding: .5rem;
+    box-sizing: border-box;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+footer img{
+    background-color: transparent;
+    height: 2rem;
+    margin: 5px 10px;
+}
+
+footer a{
+    display: flex;
+    align-items: center;
+    margin: 0 10px;
+    transition: .3s;
+}
+
+footer a:hover{
+    background-color: var(--grisMuyClaro);
+    transition: .3s;
+}
+
+/*PAGINA AGREGAR PRIORIDAD, ESTILOS EXTRAS*/
+
+/*CONTENEDOR PRINCIPAL DROPDOWN*/
+.dropdown-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Etiqueta del dropdown y checklist*/
+.container-label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/*contenedor de boton y menu de dropdown*/
+.dropdown{
+    background-color: transparent;
+}
+
+/* Botón del dropdown */
+.dropdown-button {
+    background-color: var(--grisClaro);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--blanco);
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 5px;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+}
+
+.dropdown-button img {
+    background-color: transparent;
+    transition: transform 0.3s ease;
+}
+
+.dropdown.open .dropdown-button img {
+    transform: rotate(180deg); /* Gira el icono 180 grados cuando el dropdown esté abierto */
+}
+
+/* Menú del dropdown */
+.dropdown-menu {
+    background-color: var(--grisClaro);
+    display: none;
+    width: 100%;
+    border-radius: 5px;
+    z-index: 1;
+    margin-top: .5rem;
+}
+
+/* Elementos del dropdown */
+.dropdown-item {
+    background-color: var(--grisClaro);
+    color: var(--blanco);
+    text-align: left;
+    font-size: 80%;
+    padding: 15px;
+    cursor: pointer;
+    position: relative;
+}
+
+.dropdown-item:last-child::after {
+    content: none;
+}
+
+/* Hover de los items */
+.dropdown-item:hover {
+    background-color: var(--grisMuyClaro);
+    color: var(--blanco);
+}
+
+.dropdown-item:hover::after{
+    content: none;
+}
+
+/* Mostrar el menú al hacer clic */
+.dropdown.open .dropdown-menu {
+    display: block;
+}
+
+/*INPUTS*/
+/*contenedor de inputs para ingreso de domicilio*/
+.caja-inputs-domicilio{
+    background-color: transparent;
+    display: none; /*OCULTO POR DEFECTO*/
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.input-medio{
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 1rem;
+}
+.input-medio p{
+    background-color: transparent;
+    display: flex;
+    align-content: flex-start;
+    width: auto;
+}
+.input-medio input{
+    background-color: var(--blanco);
+    color:var(--negro);
+    text-align: left;
+    height: 2.5rem;
+    width: 100%;
+    border-radius: 5px;
+    border: none;
+    padding-left: 2%;
+    
+}
+
+.input-medio input:focus{
+    border: none;
+    outline: none;
+}
+
+/*CHECKLIST*/
+
+.subtype-container {
+    display:none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: .5em;
+    gap: .5em;
+
+}
+
+.subtype-container label {
+    margin-top: .5em;
+    margin-bottom: 0;
+}
+
+.checklist-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: .5em;
+}
+
+.checklist-item label {
+    font-size: 110%;
+    margin: 0;  
+}
+
+/* Estilos para el checkbox */
+input[type="checkbox"] {
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border: 2px solid var(--grisClaro);
+    border-radius: 4px;
+    background-color: var(--grisClaro);
+    position: relative;
+    transition: all 0.3s ease;
+
+}
+
+/* Estilo cuando el checkbox está marcado */
+input[type="checkbox"]:checked {
+    background-color: var(--negro);
+}
+
+/* Estilos para crear el "check" dentro del checkbox */
+input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 12px;
+    border: solid var(--blanco);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+input[type="checkbox"]:hover {
+    border-color: var(--grisMuyClaro);
+}
+
+/*BOTONES cancelar y guardar*/
+.botones-medio{
+    background-color: transparent;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.botones-medio .guardar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 2.5rem;
+    margin-left: 1rem;
+    border: none;
+    border-radius: 5px;
+    padding: .5rem 1rem;
+    transition: .5s;
+    cursor:pointer;
+}
+
+.botones-medio .cancelar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 2.5rem;
+    border: none;
+    margin-left: 1rem;
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+
+.deshabilitado{
+    background-color: var(--grisMuyClaro);
+    opacity: 0.33;
+}
+
+.habilitado {
+    background-color: var(--grisClaro);
+    box-shadow: 0px .5em .5em rgba(107, 107, 107, .25);
+}
+
+
+@media (min-width: 1020px) and (-webkit-min-device-pixel-ratio: 1) {
+    *{
+        font-size: 1rem;
+    }
+    .medio{
+        min-height: 77vh;
+    }
+}

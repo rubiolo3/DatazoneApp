@@ -1,0 +1,364 @@
+:root {
+	--negro: #000;
+	--grisMedio: #1f1f1f;
+	--grisClaro: #333333;
+	--grisMuyClaro: #6b6b6b;
+	--blanco: #fbfcfe;
+}
+* {
+	font-family: "Poppins", sans-serif;
+	text-align: center;
+	box-sizing: inherit;
+}
+
+body,
+html {
+	margin: 0;
+	padding: 0;
+	height: 100vh;
+	width: 100%;
+	font-family: "Poppins", sans-serif;
+}
+
+body {
+	background-color: var(--negro);
+	color: var(--blanco);
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+}
+
+/*Nav*/
+.icon {
+	background-color: transparent;
+	height: 3rem;
+}
+.icon:hover {
+	background-color: var(--grisMuyClaro);
+}
+
+.nav_superior {
+	background-color: transparent;
+	display: flex;
+	justify-content: space-between;
+
+	height: 15vh;
+	box-sizing: border-box;
+
+	padding: 1em;
+	padding: 25px 25px;
+}
+/*Medio*/
+.medio {
+	flex: 1;
+	background-color: transparent;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: auto;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px;
+	gap: 1em;
+}
+
+.medio h4 {
+	background-color: transparent;
+	font-size: 2.9em;
+	display: flex;
+	justify-content: center;
+	width: 100%;
+}
+
+.modal {
+	display: flex;
+	background-color: var(--negro);
+	visibility: hidden;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	position: fixed; /* Stay in place */
+	left: 0;
+	top: 0;
+	width: 100%; /* Full width */
+	height: 100%; /* Full height */
+	overflow: auto; /* Enable scroll if needed */
+	backdrop-filter: blur(2px);
+	overflow: auto;
+	z-index: 11;
+}
+
+/* The Modal Close Button (x) */
+.closeModal {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	font-size: 30px;
+	font-weight: bold;
+	color: var(--light-color);
+	background-color: unset;
+}
+
+#searchCloseModal {
+	position: unset;
+	background-color: unset;
+	color: var(--blanco);
+	font-size: 40px;
+	font-weight: bold;
+	align-self: flex-end;
+	padding: 10px;
+}
+
+#search-modal-window {
+	justify-content: flex-start;
+}
+
+.closeModal:hover {
+	color: var(--main-item-color-light);
+	cursor: pointer;
+}
+
+.closeModal:active {
+	color: red;
+	cursor: pointer;
+}
+
+#map {
+	height: 95%;
+	width: 95%;
+	border-radius: 5px;
+	color: var(--negro);
+}
+
+.map-icon {
+	padding: 5px;
+}
+
+/* The Modal Close Button (x) */
+#mapCloseModal {
+	position: absolute;
+	top: 30px;
+	right: 30px;
+}
+
+#searchContainer {
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	border-radius: 5px;
+}
+
+#searchResults {
+	margin-top: 0.5em;
+}
+
+#searchResults .searchItem {
+	color: var(--blanco);
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	margin-top: 0.2em;
+	position: relative;
+	width: 100%;
+}
+
+.searchItem > span {
+	box-sizing: border-box;
+	padding: 10px;
+	font-size: 14px;
+	display: inline-block;
+	max-width: 22em;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+#searchResults .searchItem:not(:first-child)::before {
+	content: "";
+	align-self: baseline;
+	border-top: 2px groove var(--grisMuyClaro);
+	position: absolute;
+	left: 20px;
+	right: 20px;
+}
+
+.searchItem > span {
+	padding: 10px;
+	font-size: 14px;
+	display: block;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: inline-block;
+}
+
+#searchCloseModal {
+	align-self: flex-end;
+	padding: 10px;
+}
+
+/* The Modal Close Button (x) */
+.closeModal {
+	background-color: unset;
+	color: var(--blanco);
+	font-size: 30px;
+	font-weight: bold;
+	align-self: flex-end;
+	padding: 10px;
+}
+
+.closeModal:hover {
+	color: var(--grisMuyClaro);
+	cursor: pointer;
+}
+
+.closeModal:active {
+	color: red;
+	cursor: pointer;
+}
+
+/*Barra busqueda*/
+.search-bar {
+	background-color: var(--blanco);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	text-align: left;
+	height: 3rem;
+	width: 19.5em;
+	padding: 5px 10px;
+	border-radius: 5px;
+}
+
+.search-bar input {
+	border: transparent;
+	width: 100%;
+}
+
+.search-bar input:focus {
+	outline: none;
+}
+
+.search-icon {
+	background-color: var(--grisMedio);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 30px;
+	width: 30px;
+	padding: 7px;
+	border-radius: 5px;
+}
+
+.search-icon img {
+	background-color: transparent;
+	height: 1.3rem;
+	width: 1.3rem;
+}
+
+.clearInput {
+	display: none;
+	color: var(--negro);
+}
+
+/* Historial */
+.historial {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	width: 100%;
+	height: auto;
+	max-height: 25vh;
+	overflow-y: auto;
+}
+
+/* Lista desordenada de historial */
+#searchHistory {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+#searchHistory li {
+	display: flex;
+	max-width: 15em;
+	max-height: 2.5em;
+	overflow: hidden;
+	border-radius: 5px;
+}
+
+/* Estilo de los enlaces dentro de los elementos de la lista */
+#searchHistory li a {
+	background-color: var(--grisClaro);
+	color: var(--blanco);
+	font-size: 75%;
+	text-decoration: none;
+	display: inline-block;
+
+	text-align: center;
+	max-width: 100%;
+	max-height: 3em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	padding: 10px;
+	margin: 5px;
+	border-radius: 5px;
+}
+
+/*ELEMENTOS BUSQUEDAS RECIENTES*/
+
+#searchHistory a:hover {
+	background-color: var(--grisMuyClaro);
+}
+
+/*FOOTER*/
+footer {
+	display: flex;
+	justify-content: center;
+	height: 8vh;
+	padding: 0.5rem;
+	box-sizing: border-box;
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+}
+
+footer img {
+	background-color: transparent;
+	height: 2rem;
+	margin: 5px 10px;
+}
+
+footer a {
+	display: flex;
+	align-items: center;
+	margin: 0 10px;
+	transition: 0.3s;
+}
+
+footer a:hover {
+	background-color: var(--grisMuyClaro);
+	transition: 0.3s;
+}
+
+button {
+	background: none;
+	color: inherit;
+	border: none;
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+	outline: inherit;
+}
+
+@media (min-width: 1020px) and (max-width: 1020px) {
+	* {
+		font-size: 3rem;
+	}
+}

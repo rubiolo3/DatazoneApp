@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Chatbot</title>
+		<link href="./styles.css" rel="stylesheet" />
+		<link href="../fonts.css" rel="stylesheet" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+			rel="stylesheet"
+		/>
+		<script
+			crossorigin="anonymous"
+			src="https://cdn.botframework.com/botframework-webchat/latest/webchat.js"
+		></script>
+		<script src="./script.js" defer></script>
+	</head>
+	<body>
+		<header id="header">
+			<button
+				id="resetChatbot"
+				onclick="(function(){
+				localStorage.removeItem('chatbotToken');
+				location.reload(); 
+				})()"
+			>
+				<img src="../static/assets/reset-btn.svg" />
+			</button>
+			<h1>Chatbot</h1>
+		</header>
+		<div class="container">
+			<div id="webchat" role="main"></div>
+		</div>
+		<footer>
+			<a href="../ranking/index.html"
+				><img src="../static/assets/ranking-btn.svg" alt=""
+			/></a>
+			<a href="../homepage"
+				><img src="../static/assets/search-btn.svg" alt=""
+			/></a>
+			<a href="../favorites/favorite-list"
+				><img src="../static/assets/favorites-btn.svg" alt=""
+			/></a>
+			<a href="../chatbot/"
+				><img src="../static/assets/chatbot-btn.svg" alt=""
+			/></a>
+		</footer>
+	</body>
+</html>

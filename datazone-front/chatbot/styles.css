@@ -1,0 +1,115 @@
+/* Root Variables*/
+:root {
+	--main-background-color: #000000;
+	--main-background-color-dark: #1f1f1f;
+	--main-background-color-light: #333333;
+	--main-item-color-light: #6b6b6b;
+	--light-color: #fbfcfe;
+}
+
+body,
+html {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+	width: 100%;
+	font-family: "Poppins", sans-serif;
+	background-color: var(--main-background-color);
+	color: var(--light-color);
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+}
+
+header {
+	background-color: var(--negro);
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: space-between;
+	position: sticky;
+	height: 15vh;
+	top: 0;
+	z-index: 10;
+	gap: 10px;
+	padding: 1em;
+}
+
+#resetChatbot {
+	align-self: flex-start;
+	padding: 10px;
+}
+
+.container {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	height: auto;
+	min-height: 72vh;
+	width: 100%;
+	box-sizing: border-box;
+	overflow-y: auto;
+}
+
+#footer {
+	display: flex;
+	justify-content: center;
+	flex: 0 0 10%;
+	align-self: auto;
+	padding: 0;
+	margin: 0;
+}
+
+#webchat {
+	height: 100%;
+	width: 100%;
+}
+
+/*FOOTER*/
+footer {
+	display: flex;
+	justify-content: center;
+	height: 8vh;
+	padding: 0.5rem;
+	box-sizing: border-box;
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+}
+
+footer img {
+	background-color: transparent;
+	height: 2rem;
+	margin: 5px 10px;
+}
+
+footer a {
+	display: flex;
+	align-items: center;
+	margin: 0 10px;
+	transition: 0.3s;
+}
+
+footer a:hover {
+	background-color: var(--grisMuyClaro);
+	transition: 0.3s;
+}
+
+button {
+	background: none;
+	color: inherit;
+	border: none;
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+	outline: inherit;
+}
+
+h1 {
+	margin: 1em 0 0.5em 1em;
+}
